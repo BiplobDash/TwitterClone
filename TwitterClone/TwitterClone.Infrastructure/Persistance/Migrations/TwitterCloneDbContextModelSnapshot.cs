@@ -55,21 +55,21 @@ namespace TwitterClone.Infrastructure.Persistance.Migrations
                         new
                         {
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 973, DateTimeKind.Utc).AddTicks(3954),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 787, DateTimeKind.Utc).AddTicks(7106),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             Name = "users.read"
                         },
                         new
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 973, DateTimeKind.Utc).AddTicks(4895),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 787, DateTimeKind.Utc).AddTicks(8921),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             Name = "users.delete"
                         },
                         new
                         {
                             Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 973, DateTimeKind.Utc).AddTicks(4897),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 787, DateTimeKind.Utc).AddTicks(8925),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             Name = "roles.manage"
                         });
@@ -108,21 +108,21 @@ namespace TwitterClone.Infrastructure.Persistance.Migrations
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 975, DateTimeKind.Utc).AddTicks(1281),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 789, DateTimeKind.Utc).AddTicks(5964),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             Name = "Admin"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 975, DateTimeKind.Utc).AddTicks(1824),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 789, DateTimeKind.Utc).AddTicks(6508),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             Name = "Moderator"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333333"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 975, DateTimeKind.Utc).AddTicks(1827),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 789, DateTimeKind.Utc).AddTicks(6510),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             Name = "User"
                         });
@@ -164,7 +164,7 @@ namespace TwitterClone.Infrastructure.Persistance.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 981, DateTimeKind.Utc).AddTicks(2588),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 794, DateTimeKind.Utc).AddTicks(7006),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111")
@@ -172,7 +172,7 @@ namespace TwitterClone.Infrastructure.Persistance.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000002"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 981, DateTimeKind.Utc).AddTicks(3611),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 794, DateTimeKind.Utc).AddTicks(8052),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111")
@@ -180,7 +180,7 @@ namespace TwitterClone.Infrastructure.Persistance.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000003"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 981, DateTimeKind.Utc).AddTicks(3613),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 794, DateTimeKind.Utc).AddTicks(8106),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111")
@@ -188,7 +188,7 @@ namespace TwitterClone.Infrastructure.Persistance.Migrations
                         new
                         {
                             Id = new Guid("20000000-0000-0000-0000-000000000001"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 981, DateTimeKind.Utc).AddTicks(3614),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 794, DateTimeKind.Utc).AddTicks(8108),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
@@ -196,7 +196,7 @@ namespace TwitterClone.Infrastructure.Persistance.Migrations
                         new
                         {
                             Id = new Guid("20000000-0000-0000-0000-000000000002"),
-                            CreatedAt = new DateTime(2026, 11, 24, 14, 54, 4, 981, DateTimeKind.Utc).AddTicks(3615),
+                            CreatedAt = new DateTime(2026, 11, 30, 7, 57, 42, 794, DateTimeKind.Utc).AddTicks(8109),
                             CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             PermissionId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             RoleId = new Guid("22222222-2222-2222-2222-222222222222")
@@ -244,6 +244,16 @@ namespace TwitterClone.Infrastructure.Persistance.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("AvatarUrl")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Bio")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("character varying(160)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -274,6 +284,11 @@ namespace TwitterClone.Infrastructure.Persistance.Migrations
 
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("text");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)");
 
                     b.HasKey("Id");
 

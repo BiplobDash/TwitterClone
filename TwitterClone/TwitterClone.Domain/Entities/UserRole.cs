@@ -16,6 +16,6 @@ namespace TwitterClone.Domain.Entities
         public Guid RoleId { get; set; }
         public Role Role { get; set; }
 
-        public DateTime AssignedAt { get; set; } = DateTime.UtcNow;
+        public DateTime AssignedAt { get; set; }
     }
 }
