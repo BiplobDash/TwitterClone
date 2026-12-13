@@ -3,7 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using TwitterClone.Api.Data;
 using TwitterClone.Application;
+using TwitterClone.Domain.Constants;
 using TwitterClone.Infrastructure;
 using TwitterClone.Infrastructure.Auth;
 using TwitterClone.Infrastructure.Persistance;
@@ -16,6 +18,19 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// After builder.Services.AddControllers();
+const string FrontendCors = "Frontend";
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(FrontendCors, policy => policy
+        .WithOrigins(builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+                     ?? ["http://localhost:3000"])
+        .AllowAnyHeader()
+        .AllowAnyMethod());
+});
+
 
 
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>();
@@ -35,6 +50,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateLifetime = true,
             ClockSkew = TimeSpan.FromSeconds(30),
             NameClaimType = JwtRegisteredClaimNames.Email,
+            RoleClaimType = RoleNames.ClaimType,
         };
     });
 
@@ -61,7 +77,14 @@ if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
     await scope.ServiceProvider.GetRequiredService<TwitterCloneDbContext>().Database.MigrateAsync();
 }
 
+SuperAdminSeeder.Seed(
+    app.Services,
+    app.Configuration.GetSection(SuperAdminSettings.SectionName).Get<SuperAdminSettings>());
+
+
 app.UseHttpsRedirection();
+
+app.UseCors(FrontendCors);
 
 app.UseAuthentication();
 app.UseAuthorization();

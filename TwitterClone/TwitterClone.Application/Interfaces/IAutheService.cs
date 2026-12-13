@@ -8,5 +8,7 @@ namespace TwitterClone.Application.Interfaces
     public interface IAutheService
     {
         AuthResponseDto? Login(LoginDto loginDto);
+        bool ChangePassword(Guid userId, ChangePasswordDto changePasswordDto);
+
     }
 }
