@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using TwitterClone.Application.Interfaces;
 using TwitterClone.Application.Services;
 
@@ -17,6 +17,8 @@ namespace TwitterClone.Application
             services.AddScoped<INotificationService, NotificationService>();
             services.AddScoped<IRetweetService, RetweetService>();
             services.AddScoped<IAutheService, AuthService>();
+            services.AddScoped<IRoleService, RoleService>();
+
 
             return services;
         }

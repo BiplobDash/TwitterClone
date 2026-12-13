@@ -3,7 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using TwitterClone.Api.Data;
 using TwitterClone.Application;
+using TwitterClone.Domain.Constants;
 using TwitterClone.Infrastructure;
 using TwitterClone.Infrastructure.Auth;
 using TwitterClone.Infrastructure.Persistance;
@@ -48,6 +50,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateLifetime = true,
             ClockSkew = TimeSpan.FromSeconds(30),
             NameClaimType = JwtRegisteredClaimNames.Email,
+            RoleClaimType = RoleNames.ClaimType,
         };
     });
 
@@ -73,6 +76,11 @@ if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
     using var scope = app.Services.CreateScope();
     await scope.ServiceProvider.GetRequiredService<TwitterCloneDbContext>().Database.MigrateAsync();
 }
+
+SuperAdminSeeder.Seed(
+    app.Services,
+    app.Configuration.GetSection(SuperAdminSettings.SectionName).Get<SuperAdminSettings>());
+
 
 app.UseHttpsRedirection();
 
