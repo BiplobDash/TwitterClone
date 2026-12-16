@@ -8,7 +8,7 @@ namespace TwitterClone.Infrastructure.Persistance.SeedData
     // Anonymous objects are used because BaseEntity.CreatedAt has a private setter.
     public static class SeedData
     {
-        private static readonly DateTime SeedCreatedAt = new DateTime(2026, 11, 23, 0, 0, 0, DateTimeKind.Utc);
+        private static readonly DateTime SeedCreatedAt = new DateTime(2026, 12, 26, 0, 0, 0, DateTimeKind.Utc);
 
         // Roles
         public static readonly Guid AdminRoleId = new Guid("dc85b434-de09-44e5-9ed1-5886e21421ae");
@@ -29,7 +29,7 @@ namespace TwitterClone.Infrastructure.Persistance.SeedData
                 new { Id = AdminRoleId, Name = RoleNames.Admin, CreatedAt = SeedCreatedAt, CreatedBy = Guid.Empty },
                 new { Id = ModeratorRoleId, Name = RoleNames.Moderator, CreatedAt = SeedCreatedAt, CreatedBy = Guid.Empty },
                 new { Id = UserRoleId, Name = RoleNames.User, CreatedAt = SeedCreatedAt, CreatedBy = Guid.Empty },
-                new { Id = SuperAdminRoleId, Name = RoleNames.SuperAdmin, CreatedAt = DateTime.UtcNow, CreatedBy = Guid.Empty },
+                new { Id = SuperAdminRoleId, Name = RoleNames.SuperAdmin, CreatedAt = SeedCreatedAt, CreatedBy = Guid.Empty },
             };
         }
 

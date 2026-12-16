@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using TwitterClone.Application.Dtos;
@@ -20,6 +20,11 @@ namespace TwitterClone.Application.Services
         public AuthResponseDto? Login(LoginDto loginDto)
         {
             var user = _userRepository.GetUserByEmail(loginDto.Email);
+            if(user is null)
+            {
+                return null;
+            }
+
             var userAuthorized = _passwordHasher.VerifyPassword(user.ToDto(),loginDto.Password, user.PasswordHash);
 
             if (userAuthorized)

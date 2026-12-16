@@ -34,7 +34,7 @@ builder.Services.AddCors(options =>
 
 
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>();
-builder.Services.AddSingleton<JwtSettings>(jwtSettings);
+builder.Services.AddSingleton<JwtSettings>(jwtSettings!);
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -54,6 +54,14 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+builder.Services.AddAuthorization(options => 
+{
+    foreach (var permission in PermissionNames.All)
+    {
+        options.AddPolicy(permission, policy => policy.RequireClaim(
+            PermissionNames.ClaimType, permission));
+    }
+});
 
 // Clean architecture layers: each layer registers its own services.
 builder.Services.AddApplication();

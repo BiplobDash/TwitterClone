@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TwitterClone.Application.Interfaces;
@@ -24,13 +24,17 @@ namespace TwitterClone.Infrastructure
             options => options.UseNpgsql(connectionString));
 
             services.AddScoped<IUserRepository, UserRepository>();
-            services.AddSingleton<ITweetRepository, TweetRepository>();
-            services.AddSingleton<IBookmarkRepository, BookmarkRepository>();
-            services.AddSingleton<IFollowRepository, FollowRepository>();
-            services.AddSingleton<ILikeRepository, LikeRepository>();
-            services.AddSingleton<IMessageRepository, MessageRepository>();
-            services.AddSingleton<INotificationRepository, NotificationRepository>();
-            services.AddSingleton<IRetweetRepository, RetweetRepository>();
+            services.AddScoped<ITweetRepository, TweetRepository>();
+            services.AddScoped<IBookmarkRepository, BookmarkRepository>();
+            services.AddScoped<IFollowRepository, FollowRepository>();
+            services.AddScoped<ILikeRepository, LikeRepository>();
+            services.AddScoped<IMessageRepository, MessageRepository>();
+            services.AddScoped<INotificationRepository, NotificationRepository>();
+            services.AddScoped<IRetweetRepository, RetweetRepository>();
+            services.AddScoped<IRoleRepository, RoleRepository> ();
+            services.AddScoped<IPermissionRepository,  PermissionRepository>();
+
+
             services.AddScoped<ITokenService, JwtTokenService>();
             services.AddScoped<IPasswordHasher, PasswordHasher>();
 

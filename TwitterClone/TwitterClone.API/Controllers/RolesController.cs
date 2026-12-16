@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TwitterClone.API.Attributes;
 using TwitterClone.Application.Dtos;
 using TwitterClone.Application.Interfaces;
+using TwitterClone.Domain.Constants;
 
 namespace TwitterClone.Api.Controllers
 {
@@ -20,6 +22,7 @@ namespace TwitterClone.Api.Controllers
 
         // GET /api/roles
         [HttpGet]
+        [HasPermission(PermissionNames.RolesManage)]
         [ProducesResponseType(typeof(List<RoleDto>), StatusCodes.Status200OK)]
         public IActionResult GetRoles()
         {
