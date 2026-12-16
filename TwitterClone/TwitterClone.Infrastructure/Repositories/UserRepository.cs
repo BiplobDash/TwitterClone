@@ -1,4 +1,5 @@
-﻿using TwitterClone.Application.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using TwitterClone.Application.Interfaces;
 using TwitterClone.Domain.Entities;
 using TwitterClone.Infrastructure.Persistance;
 
@@ -45,7 +46,13 @@ namespace TwitterClone.Infrastructure.Repositories
 
         public User? GetUserById(Guid id)
         {
-            return _context.Users.SingleOrDefault(u => u.Id == id);
+            return _context.Users
+                .Include(u => u.UserRoles)
+                    .ThenInclude(ur => ur.Role)
+                        .ThenInclude(r => r.RolePermissions)
+                            .ThenInclude(rp => rp.Permission)
+                .Where(u => u.Id == id)
+                .SingleOrDefault();
         }
 
         public List<User> GetUsers()
@@ -53,14 +60,32 @@ namespace TwitterClone.Infrastructure.Repositories
             return _context.Users.ToList();
         }
 
+        // IMPORTANT: Eazy Loading & Eager Loading
         public User? GetUserByEmail(string email)
         {
             //return _context.Users.SingleOrDefault(u =>
             //    string.Equals(u.Email, email.Trim(), StringComparison.OrdinalIgnoreCase));
             var normalizedEmail = email.Trim().ToLower();
 
-            return _context.Users.SingleOrDefault(u =>
+            return _context.Users
+                .Include(u => u.UserRoles)
+                    .ThenInclude(ur => ur.Role)
+                        .ThenInclude(r => r.RolePermissions)
+                            .ThenInclude(rp => rp.Permission)
+                .SingleOrDefault(u =>
                 u.Email != null && u.Email.ToLower() == normalizedEmail);
+        }
+
+        public void AddUserRole(UserRole userRole)
+        {
+            _context.UserRoles.Add(userRole);
+            _context.SaveChanges ();
+        }
+
+        public void RemoveUserRole(UserRole userRole)
+        {
+            _context.UserRoles.Remove(userRole);
+            _context.SaveChanges();
         }
     }
 }
